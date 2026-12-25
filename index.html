@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Il mistero del tavolo 19</title>
+<meta name="claude:search" content="Gioco di deduzione da tavolo per 2-5 persone con un telefono a testa grazie a un codice partita, oppure con uno solo da passarsi, in stile giallo classico con sospettati, oggetti e luoghi. Si scrivono i nomi, si ricevono carte segrete, si fanno ipotesi e si scopre chi ha bevuto il sesto bicchiere, in una storia a capitoli ispirata alla leggenda di Colapesce, con finale a scelta. Cinque personaggi in ritratti dipinti in stile noir anni 30 con cornici dorate art déco.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Outfit:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#d8391f;--deep:#23424d;--wall:#5f828c;--cream:#fbeed7;--ink:#1c2a30;--gold:#f2b632;--paper:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--deep);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Chango,Outfit,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,8.5vw,52px)}h2{font-size:clamp(25px,6.5vw,36px)}h3{margin:22px 0 8px;font-size:18px}p{margin:8px 0}
+button{font:700 17px Outfit,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:44px;border:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.big{display:block;width:100%;background:var(--red);color:#fff;border-radius:14px;padding:15px;margin-top:14px;box-shadow:0 5px 0 #96230f}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #96230f}.big:disabled{background:#b7aea0;box-shadow:none;color:#fff}
+.alt{background:var(--deep);box-shadow:0 5px 0 #0f242c}.link{background:none;text-decoration:underline;padding:10px}
+[hidden]{display:none!important}
+#app,.hero h1,.hero p{max-width:640px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:#10262e;color:var(--cream);text-align:center;overflow:hidden}
+.hero h1{padding:28px 16px 6px;color:var(--gold)}.hero p{padding:0 20px;font-weight:500}
+.fan{display:flex;justify-content:center;max-width:640px;margin:auto;padding:26px 8px 34px;border-bottom:0}.fan img{width:29%;height:auto;margin-inline:-4.6%;border-radius:8px;box-shadow:0 6px 18px #000a;position:relative}.fan img:nth-child(1){transform:rotate(-9deg) translateY(12%)}.fan img:nth-child(2){transform:rotate(-4deg) translateY(3%);z-index:1}.fan img:nth-child(3){z-index:2}.fan img:nth-child(4){transform:rotate(4deg) translateY(3%);z-index:1}.fan img:nth-child(5){transform:rotate(9deg) translateY(12%)}
+</style>
+<header class="hero" id="hero">
+<h1>Il mistero del tavolo 19</h1>
+<p>Uno di voi ha bevuto il sesto bicchiere. E non se lo ricorda.</p>
+<div class="fan"><img src="p0.jpg" width="540" height="720" alt="Il Conte Colletto"><img src="p1.jpg" width="540" height="720" alt="Il Professor Montatura"><img src="p2.jpg" width="540" height="720" alt="Don Baffo"><img src="p3.jpg" width="540" height="720" alt="Madame Basco"><img src="p4.jpg" width="540" height="720" alt="Il Barone Maglione"></div>
+</header>
+<style>
+main{background:var(--paper);padding:24px max(16px,env(safe-area-inset-left)) 40px;min-height:50vh}
+.play main{min-height:100vh}
+.row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e6d9bf}
+.face{width:58px;height:58px;border-radius:50%;background:var(--wall);display:block;overflow:hidden}
+.face img{width:100%;height:100%;display:block}
+.row label{font-weight:700;display:block;line-height:1.2}.row input{width:100%;height:44px;margin-top:4px;border:2px solid #cdbfa3;border-radius:10px;background:#fff;color:var(--ink);font:500 16px Outfit,sans-serif;padding:0 10px}
+.tog{background:#e6d9bf;border-radius:22px;padding:0 14px;font-size:15px}.tog[aria-pressed=true]{background:var(--deep);color:#fff}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.top small{display:block;font-size:15px}
+.hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.c{background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:5px 5px 8px;text-align:center;font-weight:700;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:104px;color:var(--ink)}
+.c .im{display:grid;place-items:center;width:100%;aspect-ratio:3/4;background:#23424d radial-gradient(circle at 50% 40%,#5f828c,#10262e);border-radius:7px;overflow:hidden}.c .im img{width:100%;height:100%;object-fit:cover;display:block}.c .im svg{width:62%;height:auto}.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick .c{font-size:14px;border-color:#cdbfa3}.pick .c[aria-pressed=true]{background:var(--gold);border-color:var(--ink)}
+.note button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;border-bottom:1px solid #e6d9bf;text-align:left;font-weight:500;padding:6px 2px}
+.note .no span:first-child{text-decoration:line-through;color:#6d6557}.note b{font-size:15px;white-space:nowrap;background:#e6d9bf;border-radius:14px;padding:2px 10px;min-width:34px;text-align:center}.note b:empty{background:none;border:1.500px solid #cdbfa3;height:26px}.note .may b{background:var(--gold)}
+.say{background:var(--gold);border-radius:14px;padding:14px 16px;margin:14px 0;font-weight:500}
+.mid{text-align:center}.mid .face{width:170px;height:170px;margin:20px auto}.mid .hand{display:flex;justify-content:center}.mid .c{flex:0 1 130px}
+.join{margin-top:26px;border-top:2px solid #cdbfa3;padding-top:14px}.join div{display:flex;gap:10px;margin-top:6px}.join input{flex:1;height:48px;border:2px solid #cdbfa3;border-radius:10px;background:#fff;color:var(--ink);font:700 20px Outfit,sans-serif;text-transform:uppercase;padding:0 12px}.join input::placeholder{text-transform:none;font-weight:400}.codice{font:400 40px/1.1 Chango,sans-serif;letter-spacing:.12em}.gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #a87608}.tale{max-width:36em}.tale p{margin:12px 0;font-size:18px}.log li{margin:6px 0}details{margin-top:16px}summary{font-weight:700;min-height:44px;padding:9px 0;cursor:pointer}ul,ol{padding-left:22px;margin:6px 0}
+</style>
+<main><div id="app" aria-live="polite"></div></main>
+<script>{
+const K='tavolo19-v2',OLD='tavolo19-v1',$=q=>document.querySelector(q),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const WHO=['Il Conte Colletto','Il Professor Montatura','Don Baffo','Madame Basco','Il Barone Maglione'];
+const SECRET=[
+'Tuo padre era l’ultimo custode del bicchiere. La notte in cui ti chiamò per passarti la chiave, tu facesti dire che non eri in casa.',
+'Hai scritto un libro per dimostrare che Colapesce non è mai esistito. Da allora, ogni Natale, ricevi una lettera bagnata. La grafia è la tua.',
+'Una notte di burrasca una voce dall’acqua ti chiamò per nome e ti salvò la barca. Non l’hai mai detto a nessuno. Conoscevi quella voce.',
+'La sirena del quadro ha il tuo volto. Il quadro è più vecchio di te. Nell’angolo c’è una firma, e l’hai grattata via tu.',
+'Ogni riga del tuo maglione è un anno passato ad aspettare qualcuno. Stasera ne hai trovata una in più, ancora umida.'];
+const ALIBI=[
+'Nel buio la sua voce contava i secondi. Non ha saltato un numero.',
+'Al settimo secondo ha acceso un fiammifero. Era al suo posto, e piangeva.',
+'Nel buio qualcuno gli stringeva il polso. Non ha mai lasciato la presa.',
+'Canticchiava piano. La melodia non si è mai spostata dalla sua sedia.',
+'Un filo di lana lo legava alla sedia. È ancora intatto.',
+'È annodato come lo aveva annodato Nora. Nessuno lo ha ceduto.',
+'La goccia sul bordo è di Nora: ha versato lei i sei bicchieri.',
+'È di Nora. Ci ha bevuto il caffè e non l’ha mai posata.',
+'Era sotto i gomiti di tutti. Non si è spostato di un dito.',
+'Nora l’ha tagliata quando la luce era già tornata.',
+'È rimasto contro il soffitto tutta la notte. Nessuno arriva allo spago.',
+'La porta era chiusa e il sale sulla maniglia è intatto.',
+'Lì le assi gemono a ogni passo. Nessuno le ha sentite.',
+'Il cerchio bagnato e il bicchiere non combaciano: qualcuno l’ha portato via e poi rimesso.',
+'Il gatto dorme contro la porta. Non si è mosso.',
+'La campanella della porta non ha suonato.',
+'Il pavimento è bagnato, e non c’è un’impronta.'];
+const CH=[
+['Ore 23:27. Il mare si ritira','Dal balcone si vede il fondo dello Stretto: reti, àncore, una scala di pietra che scende. Nora chiude le imposte. «Lui lo sente, quando il bicchiere è vuoto.»'],
+['Ore 23:34. Il registro','Nora apre il libro delle prenotazioni. Tavolo 19, notte di Natale, cinque persone. Così ogni anno, da diciannove anni. Le firme sono cinque. Sono le vostre.'],
+['Ore 23:41. La fotografia','Dietro il quadro della sirena c’è una foto dell’anno scorso. Un tavolo rosso, cinque amici che brindano e sorridono. Siete voi. Nessuno di voi ricorda di averla scattata.'],
+['Ore 23:48. La colonna','Un colpo, da sotto. Le bottiglie tremano. «Regge l’isola da solo da ottocento anni», dice Nora. «Una notte l’anno, qualcuno gli dà il cambio.»'],
+['Ore 23:55. Il prezzo','«Nessuno ruba quel bicchiere», dice Nora. «Chi beve prende il suo posto fino all’alba, e il mare in cambio si tiene il ricordo. Per questo ogni anno mi chiedete chi è stato.»'],
+['Mezzanotte','Le campane suonano sulle due coste. L’acqua comincia a risalire. Resta il tempo di un’ultima domanda: volete davvero saperlo?']];
+const PEGNO=[
+'Al suo posto ha lasciato il nastro dorato, perché una promessa si lega due volte.',
+'Al suo posto ha lasciato il misurino: aveva smesso di chiedersi quanto fosse giusto dare.',
+'Al suo posto ha lasciato la tazza blu, la cosa più vicina a una casa che avesse in tasca.',
+'Al suo posto ha lasciato il tagliere, perché chi divide il pane non è mai del tutto solo.',
+'Al suo posto ha lasciato la scorza d’arancia, che aveva il profumo di tutti i Natali di prima.',
+'Al suo posto ha lasciato il palloncino, perché laggiù qualcuno sapesse da che parte è il cielo.'];
+const LUOGO=[
+'Il sesto bicchiere è finito sul balcone, dove il mare poteva guardare in faccia chi lo beveva.',
+'Il sesto bicchiere è finito al bancone, in piedi, come si beve prima di un viaggio.',
+'Il sesto bicchiere non ha mai lasciato il tavolo 19. Bastava allungare la mano, e quattro di voi hanno finto di non sentire.',
+'Il sesto bicchiere è finito in cucina, tra il vapore, dove nessuno distingue le lacrime.',
+'Il sesto bicchiere è finito al guardaroba, fra i vostri cappotti. Prima di bere li ha abbracciati tutti.',
+'Il sesto bicchiere è finito sotto il quadro, e per un attimo la sirena ha chiuso gli occhi.'];
+const END=[
+'Il Conte Colletto doveva una risposta a suo padre da una vita intera. Stanotte, quando il mare ha chiamato, si è fatto trovare in casa.',
+'Il Professor Montatura ha riconosciuto la propria grafia nelle lettere. Le aveva scritte da laggiù, un Natale dopo l’altro, per convincere l’unico che non gli credeva.',
+'Don Baffo sapeva di chi era la voce che lo salvò dalla burrasca. Era la sua, di un altro anno. Stanotte è sceso perché qualcuno potesse chiamarlo in tempo.',
+'Madame Basco ha dipinto la sirena per ricordarsi di sé, poi ha grattato via la firma per non avere paura. Stanotte ha bevuto senza tremare.',
+'Il Barone Maglione aspettava qualcuno da così tanti anni da averne perso il nome. Stanotte ha capito che toccava a lui andargli incontro.'];
+const T=['il nastro dorato','il misurino','la tazza blu','il tagliere','la scorza d’arancia','il palloncino'];
+const L=['sul balcone','al bancone','al tavolo 19','in cucina','al guardaroba','sotto il quadro'];
+// carte: 0-4 sospettati, 5-10 oggetti, 11-16 luoghi
+const G=[[0,1,2,3,4],[5,6,7,8,9,10],[11,12,13,14,15,16]],GN=['Chi','Cosa ha lasciato in pegno','Dove'];
+let S={phase:'setup',year:19,last:'',names:['','','','',''],on:[1,1,1,1,1]},sel=[-1,-1,-1],armed=0;
+const nm=i=>S.names[i].trim()||WHO[i];
+const cn=c=>c<5?nm(c):c<11?T[c-5]:L[c-11];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const face=i=>`<span class="face"><img src="f${i}.jpg" alt=""></span>`;
+const art=c=>`<span class="im"><img src="p${c}.jpg" alt=""></span>`;
+const card=c=>`<div class="c">${art(c)}<span>${esc(cap(cn(c)))}</span></div>`;
+const phrase=a=>`${esc(cn(a[0]))}, ${esc(cn(a[2]))}, lasciando in pegno ${esc(cn(a[1]))}`;
+let RNG=Math.random;const rnd=n=>Math.floor(RNG()*n);
+// Un telefono a testa: il codice (1 lettera = chi gioca, 4 = seme) genera le stesse carte ovunque, senza rete
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',MASK=[...Array(32).keys()].filter(m=>[0,1,2,3,4].filter(i=>m>>i&1).length>1);
+const seeded=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}};
+let msg='';
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const go=p=>{if(S.multi&&p==='pass')p='turn';S.phase=p;sel=[-1,-1,-1];armed=0;save();draw();scrollTo(0,0)};
+function reveals(){ // una carta scagionata per capitolo, da chi ne ha di più coperte
+  const R=[...S.pub];
+  while(R.length<CH.length){const free=p=>S.hand[p].filter(c=>!R.includes(c)),o=[...S.pl].sort((a,b)=>free(b).length-free(a).length)[0],f=free(o);if(!f.length)break;R.push(f[rnd(f.length)])}
+  return R}
+function chapter(){const c=S.rev[S.ch];
+  if(c!==undefined){S.pub.push(c);S.pl.forEach(p=>{if(!S.hand[p].includes(c)&&S.seen[p][c]===undefined)S.seen[p][c]=-1})}
+  S.ch++;go('chapter')}
+function deal(){
+  S.pl=[0,1,2,3,4].filter(i=>S.on[i]);
+  S.sol=G.map(g=>g[rnd(g.length)]);
+  S.hand={};S.mark={};S.seen={};S.out=[];S.log=[];S.win=-1;S.res=null;S.done=0;S.n=0;S.ch=0;S.pub=[];S.fin='';S.ex=0;
+  S.pl.forEach(p=>{S.hand[p]=[];S.mark[p]={};S.seen[p]={}});
+  const st=rnd(S.pl.length);S.turn=st;
+  shuf([...Array(17).keys()].filter(c=>!S.sol.includes(c))).forEach((c,k)=>S.hand[S.pl[(st+k)%S.pl.length]].push(c));
+  S.pl.forEach(p=>S.hand[p].sort((a,b)=>a-b));
+  S.rev=reveals();S.first=st;
+}
+function join(code){
+  S.code=code;S.multi=1;S.me=-1;const m=MASK[AZ.indexOf(code[0])];S.on=[0,1,2,3,4].map(i=>m>>i&1);
+  RNG=seeded(code);deal();RNG=Math.random;go('code')}
+function suggest(){
+  const n=S.pl.length,me=S.pl[S.turn],a=[...sel];let by=-1,c=-1;
+  for(let k=1;k<n;k++){const q=S.pl[(S.turn+k)%n],m=S.hand[q].filter(x=>a.includes(x));
+    if(m.length){by=q;const old=m.filter(x=>x in S.seen[me]);c=(old.length?old:m)[rnd((old.length?old:m).length)];S.seen[me][c]=q;break}}
+  S.res={a,by,c};S.done=1;
+  S.log.unshift({p:me,a,by});go('result');
+}
+function accuse(){
+  const me=S.pl[S.turn],a=[...sel];
+  if(a.every((c,i)=>c===S.sol[i])){S.win=me;return go('choice')}
+  S.out.push(me);S.log.unshift({p:me,a,bad:1});
+  const left=S.pl.filter(p=>!S.out.includes(p));
+  if(!S.multi&&left.length===1){S.win=left[0];S.ex=1;return go('choice')}
+  go('wrong');
+}
+function next(){if(S.multi){S.done=0;S.res=null;return go('turn')}
+  do S.turn=(S.turn+1)%S.pl.length;while(S.out.includes(S.pl[S.turn]));S.done=0;S.res=null;S.n++;
+  if(!S.multi&&S.n%S.pl.length===0&&S.ch<CH.length)return chapter(); // fine giro
+  go('pass')}
+const line=e=>e.bad?`<b>${esc(nm(e.p))}</b> ha accusato: ${phrase(e.a)}. Accusa sbagliata!`:`<b>${esc(nm(e.p))}</b> ha ipotizzato: ${phrase(e.a)}. ${e.by<0?'<b>Nessuno ha smentito.</b>':`Ha smentito <b>${esc(nm(e.by))}</b>.`}`;
+const picker=()=>G.map((g,i)=>`<h3>${GN[i]}</h3><div class="pick">${g.map(c=>`<button class="c" data-pick="${i},${c}" aria-pressed="${sel[i]===c}">${art(c)}<span>${esc(cap(cn(c)))}</span></button>`).join('')}</div>`).join('');
+const quit=()=>`<p class="mid"><button class="link" data-do="quit">${armed?'Tocca ancora per chiudere la partita':'Ricomincia da capo'}</button></p>`;
+const V={
+setup:()=>`<h2>Chi c’è stasera?</h2><p>Scrivete il vostro nome accanto al personaggio. Chi non gioca resta comunque tra i sospettati.</p>
+${WHO.map((w,i)=>`<div class="row">${face(i)}<div><label for="n${i}">${w}</label><input id="n${i}" data-n="${i}" maxlength="16" autocomplete="off" placeholder="Nome" value="${esc(S.names[i])}"></div><button class="tog" data-on="${i}" aria-pressed="${!!S.on[i]}" aria-label="${w}: gioca">${S.on[i]?'Gioca':'Assente'}</button></div>`).join('')}
+<button class="big" data-do="make" ${S.on.filter(Boolean).length<2?'disabled':''}>Un telefono a testa: crea il codice</button><button class="big alt" data-do="deal" ${S.on.filter(Boolean).length<2?'disabled':''}>Un solo telefono da passarsi</button>
+<div class="join"><label for="codein"><b>Hai già un codice?</b></label><div><input id="codein" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5 lettere" value="${esc(S.typed||'')}"><button class="tog" data-do="join" aria-pressed="true">Entra</button></div>${msg?`<p role="alert"><b>${msg}</b></p>`:''}</div>
+<h3>Come si gioca</h3><ol><li>Tre carte nascoste sono la verità: chi ha bevuto, cosa ha lasciato in pegno, dove. Le altre sono divise tra voi.</li><li>Chi beve dimentica: il colpevole potresti essere tu. Indaga anche su di te.</li><li>Con un telefono a testa, tutti inseriscono lo stesso codice e scelgono personaggi diversi. Con uno solo, ve lo passate.</li><li>Al tuo turno fai un’ipotesi. Il primo dopo di te che ha una di quelle carte ti smentisce: la vedi solo tu.</li><li>A ogni giro la storia avanza e una carta viene scagionata davanti a tutti.</li><li>Il taccuino segna da solo le carte viste. Puoi aggiungere i tuoi sospetti.</li><li>Quando sei sicuro, accusa. Se sbagli non giochi più, ma le tue carte continuano a smentire.</li><li>Chi scopre la verità decide il finale, e la scelta pesa sulla partita dopo.</li></ol>`,
+code:()=>`<div class="mid"><h2>Il codice della partita</h2><div class="say codice">${S.code}</div><p>Gli altri aprono il gioco e scrivono questo codice. Funziona anche a distanza, in videochiamata.</p></div><h3>Tu chi sei?</h3><p>Ognuno sceglie un personaggio diverso.</p><div class="pick">${S.pl.map(i=>`<button class="c" data-me="${i}" aria-pressed="${S.me===i}">${art(i)}<span>${WHO[i]}</span></button>`).join('')}</div><button class="big" data-do="story" ${S.me<0?'disabled':''}>Siediti al tavolo</button>${quit()}`,
+over:()=>`<div class="tale"><h2>Com’è finita?</h2><p>La prossima partita comincerà un anno dopo, e se ne ricorderà.</p></div><button class="big" data-do="overv">È stata detta la verità</button><button class="big alt" data-do="overs">È rimasto un segreto</button><p class="mid"><button class="link" data-do="turn">Non è finita, torna al gioco</button></p>`,
+story:()=>`<div class="tale"><h2>${S.year>19?'Un altro Natale':'La notte del sesto bicchiere'}</h2>${S.year>19?`<p><b>Anno ${S.year}.</b> Lo stesso bar sullo Stretto, lo stesso tavolo rosso. ${S.last==='v'?'Sul muro qualcuno ha inciso un nome, perché non andasse perso. Lo guardate, e vi manca il fiato senza sapere perché.':'Nora vi saluta come vecchi amici. Voi vi presentate. Lei abbassa gli occhi.'}</p>`:`<p>Un bar sullo Stretto, la notte di Natale. Cinque persone hanno ricevuto lo stesso invito: <i>tavolo 19, ore 23, non mancare.</i></p>`}
+<p>Nora, la padrona, serve sei Negroni. «Il sesto è per Colapesce», dice. È il ragazzo della leggenda, quello che sta in fondo al mare e regge la Sicilia sulle spalle. «Finché il bicchiere è pieno, lui sa che non l’abbiamo dimenticato.»</p>
+<p>Alle 23:19 va via la luce. Diciannove secondi.</p><p>Quando torna, il sesto bicchiere è vuoto. Al suo posto, un pegno.</p>
+<p>Nora impallidisce. «Chi beve da quel bicchiere dimentica di averlo fatto. È stato uno di voi. <b>E non sa di essere stato lui.</b>»</p></div><button class="big" data-do="pass">Comincia l’indagine</button>`,
+chapter:()=>{const h=CH[S.ch-1],c=S.pub[S.pub.length-1];return `<div class="tale"><h2>${h[0]}</h2><p>${h[1]}</p></div>${c===undefined?'':`<div class="mid"><h3>Scagionata davanti a tutti</h3><div class="hand">${card(c)}</div><p><i>${ALIBI[c]}</i></p></div>`}<button class="big" data-do="pass">Continua</button>`},
+choice:()=>{const me=S.win===S.sol[0];return `<div class="tale">${S.ex?'<p>Gli altri si sono sbagliati. Resti solo tu, con la verità in mano.</p>':''}<div class="mid">${face(S.sol[0])}<h2>${me?'Eri tu':'La verità'}</h2></div><div class="say"><b>${phrase(S.sol)}</b>.</div>
+<p>${LUOGO[S.sol[2]-11]}</p><p>${PEGNO[S.sol[1]-5]}</p><p>${END[S.sol[0]]}</p><p><b>Non era un furto. Era un turno.</b></p>
+<p>${me?`${esc(nm(S.win))}, hai cercato un colpevole tutta la notte e hai trovato te. Gli altri ti guardano.`:`${esc(nm(S.win))}, solo tu hai capito. ${esc(nm(S.sol[0]))} ti guarda e non ricorda nulla.`} Che cosa fai?</p><p>Se custodisci il segreto, il nome non comparirà più. Non far vedere lo schermo.</p></div>
+<button class="big" data-do="truth">${me?'Racconta quello che hai fatto':'Digli che cosa ha fatto'}</button><button class="big alt" data-do="keep">Custodisci il segreto</button>`},
+pass:()=>{const p=S.pl[S.turn];return `<div class="mid">${S.log[0]?`<div class="say">${line(S.log[0])}</div><p>Leggetelo ad alta voce, poi passate il telefono.</p>`:'<p>Il primo a indagare è scelto dal caso.</p>'}${face(p)}<h2>${esc(nm(p))}, tocca a te</h2><p>Gli altri guardino il mare. ${S.ch?'':'Ricorda: potresti essere stato tu.'}</p><button class="big" data-do="turn">Sono io, fammi vedere</button></div>${quit()}`},
+turn:()=>{const p=S.pl[S.turn];return `<div class="top">${face(p)}<div><h2>${esc(nm(p))}</h2>${S.names[p].trim()?`<small>${WHO[p]}</small>`:''}</div></div>${S.multi?`<p>Codice <b>${S.code}</b>, giro <b>${S.ch+1}</b>. Ordine: ${S.pl.map((_,k)=>nm(S.pl[(S.first+k)%S.pl.length])).map(esc).join(', ')}.</p>${S.out.includes(p)?'<p><b>Hai accusato e sbagliato.</b> Ascolta gli altri e aspetta la verità.</p>':''}`:''}
+<h3>Le tue carte</h3><div class="hand">${S.hand[p].map(card).join('')}</div>
+${S.done||S.out.includes(p)?'':`<button class="big" data-do="guess">${S.multi?'Tocca a me: faccio un’ipotesi':'Fai un’ipotesi'}</button>`}${S.out.includes(p)?'':'<button class="big alt" data-do="accuse">Accusa</button>'}${S.multi&&!S.done&&S.ch<CH.length?'<button class="big gold" data-do="chap">Giro finito: nuovo capitolo</button><p>Toccatelo tutti insieme, quando ognuno ha giocato.</p>':''}${S.done?'<button class="big" data-do="next">Fine turno</button>':''}
+<details><summary>Il tuo segreto</summary><p>${SECRET[p]}</p></details>
+<h3>Il tuo taccuino</h3><p>Tocca una riga per segnarla: ✕ escluso, ? sospetto.</p><div class="note">${G.map((g,i)=>`<h3>${GN[i]}</h3>${g.map(c=>{const mine=S.hand[p].includes(c),s=S.seen[p][c],m=S.mark[p][c]||'';const lock=mine||s!==undefined;return `<button class="${lock||m==='✕'?'no':m?'may':''}" ${lock?'disabled':''} data-mark="${c}"><span>${esc(cap(cn(c)))}</span><b>${mine?'tua':s!==undefined?(s<0?'scagionata':'di '+esc(nm(s))):m}</b></button>`}).join('')}`).join('')}</div>
+${S.log.length?`<details><summary>Tutte le mosse (${S.log.length})</summary><ul class="log">${S.log.map(e=>`<li>${line(e)}</li>`).join('')}</ul></details>`:''}${S.multi?'<p class="mid"><button class="link" data-do="over">La partita è finita</button></p>':''}`},
+guess:()=>`<h2>Secondo te com’è andata?</h2><p>Puoi includere anche carte tue, per confondere gli altri.</p>${picker()}<button class="big" data-do="suggest" ${sel.includes(-1)?'disabled':''}>Verifica l’ipotesi</button><p class="mid"><button class="link" data-do="turn">Torna al taccuino</button></p>`,
+result:()=>{const r=S.res;return `<div class="mid">${r.by<0?`<h2>Nessuno può smentirti</h2><p>Se nessuna di queste carte è tua, hai la soluzione.</p><div class="hand">${r.a.map(card).join('')}</div>`:`${face(r.by)}<h2>${esc(nm(r.by))} ti smentisce</h2><p>Ha questa carta. Tienilo per te.</p><div class="hand">${card(r.c)}</div><p><i>${ALIBI[r.c]}</i></p>`}</div>${S.multi?`<div class="say">Leggi ad alta voce: ${line(S.log[0])}</div>`:''}<button class="big" data-do="next">Fine turno</button><button class="big alt" data-do="turn">Guarda taccuino o accusa</button>`},
+accuse:()=>`<h2>L’accusa finale</h2><p><b>Hai un solo tentativo.</b> Se sbagli, sei fuori dall’indagine.</p>${picker()}<button class="big" data-do="doaccuse" ${sel.includes(-1)?'disabled':''}>${armed?'Tocca ancora per confermare':'Accusa davanti a tutti'}</button><p class="mid"><button class="link" data-do="turn">Ci ripenso</button></p>`,
+wrong:()=>{const p=S.pl[S.turn];return `<div class="mid">${face(p)}<h2>Accusa sbagliata, ${esc(nm(p))}</h2><p>Sei fuori dall’indagine. Le tue carte continuano a smentire gli altri.</p></div><button class="big" data-do="next">Continua</button>`},
+end:()=>{const w=esc(nm(S.sol[0])),v=S.fin==='v',me=S.win===S.sol[0];return `<div class="tale"><h2>${v?'Il nome sul muro':'Il sorriso di Nora'}</h2>
+${v?`<p>${me?'Lo dici ad alta voce, e la voce trema solo all’inizio.':`Lo dici ad alta voce. ${w} ti ascolta come si ascolta la storia di un altro, poi si guarda le mani: sono bagnate.`}</p><p>Il mare sale e reclama il ricordo. Ma questa volta siete in cinque a tenerlo, e in cinque pesa meno. Nora prende un coltello e incide un nome sul legno: <b>${w}</b>.</p><p>Giù, in fondo allo Stretto, qualcuno cambia spalla e per la prima volta da ottocento anni ride.</p>`
+:`<p>${me?'Non dici niente. Alzi il bicchiere vuoto e proponi un brindisi.':'Ti chiedono tutti chi è stato. «Non lo saprò mai», rispondi, e riempi i bicchieri.'}</p><p>Nora ti guarda e sorride: è lo stesso sorriso dell’anno scorso. Ora capisci. Ogni anno qualcuno beve, e ogni anno qualcuno lo scopre e sceglie di portare il peso da solo.</p><p>Anche questo è un modo di reggere un’isola.</p>`}
+<p>Prima di andare via vi stringete per una foto. Cinque amici, un tavolo rosso. L’anno prossimo la troverete dietro il quadro.</p></div>${v?`<div class="hand">${S.sol.map(card).join('')}</div>`:''}<p class="mid"><b>${v?'Ha scoperto la verità':'Conosce la verità, e non la dirà'}: ${esc(nm(S.win))}</b></p><button class="big" data-do="again">Un altro anno</button>`}};
+function draw(){$('#hero').hidden=S.phase!=='setup';document.body.classList.toggle('play',S.phase!=='setup');app.innerHTML=V[S.phase]()}
+app.addEventListener('input',e=>{if(e.target.id==='codein'){S.typed=e.target.value;return save()}const n=e.target.dataset.n;if(n!==undefined){S.names[n]=e.target.value;save()}});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.me){S.me=+d.me;S.turn=S.pl.indexOf(S.me);save();return draw()}
+  if(d.on){S.on[d.on]=S.on[d.on]?0:1;save();return draw()}
+  if(d.pick){const[i,c]=d.pick.split(',').map(Number);sel[i]=c;armed=0;draw();return app.querySelector(`[data-pick="${d.pick}"]`).focus({preventScroll:true})}
+  if(d.mark){const m=S.mark[S.pl[S.turn]],o=['','✕','?'];m[d.mark]=o[(o.indexOf(m[d.mark]||'')+1)%3];save();draw();return app.querySelector(`[data-mark="${d.mark}"]`).focus({preventScroll:true})}
+  const a=d.do;
+  if(a==='deal'){S.multi=0;deal();go('story')}
+  else if(a==='make'){const m=S.on.reduce((t,v,i)=>t|(v?1<<i:0),0);join(AZ[MASK.indexOf(m)]+[0,0,0,0].map(()=>AZ[rnd(26)]).join(''))}
+  else if(a==='join'){const c=(S.typed||'').trim().toUpperCase();if(/^[A-Z]{5}$/.test(c)){msg='';join(c)}else{msg='Il codice ha 5 lettere, senza numeri.';draw()}}
+  else if(a==='chap')chapter();
+  else if(a==='overv'||a==='overs'){S.last=a==='overv'?'v':'s';S.year++;S.typed='';go('setup')}
+  else if(a==='suggest')suggest();else if(a==='next')next();
+  else if(a==='doaccuse'){if(armed)accuse();else{armed=1;draw()}}
+  else if(a==='quit'){if(armed)go('setup');else{armed=1;draw()}}
+  else if(a==='truth'||a==='keep'){S.fin=S.last=a==='truth'?'v':'s';S.year++;go('end')}
+  else if(a==='again'){S.typed='';go('setup')}else if(a)go(a);
+});
+function start(d){let o=d&&d.phase?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(K));if(!o){const v=JSON.parse(localStorage.getItem(OLD));if(v&&v.names)S.names=v.names}}catch(e){}
+  if(o&&V[o.phase]&&o.names){S=o;if(S.hand&&!S.rev)S.rev=reveals();if(o.phase==='wrong')return next();if(!['setup','end','story','chapter','choice','code','over'].includes(o.phase))S.phase=S.multi?'turn':'pass'}draw()}
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
